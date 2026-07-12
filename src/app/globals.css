@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   LEDGERLY — DESIGN TOKEN SYSTEM
+   Four hand-tuned themes, each defining the same semantic variable set so
+   every component can stay theme-agnostic (bg-surface, text-secondary, …).
+   Switch themes by setting `data-theme` on <html> — see contexts/theme-context.
+   ============================================================================ */
+
+:root {
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --shadow-color: 0deg 0% 0%;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Theme 1 — Plum Noir
+   Aubergine dark base, deep maroon primary accent, forest-green secondary.
+--------------------------------------------------------------------------- */
+[data-theme="plum-noir"] {
+  --bg: #150f19;
+  --surface: #201828;
+  --surface-2: #2b212f;
+  --surface-hover: #332738;
+  --border: #3a2f40;
+  --border-strong: #4c3f52;
+  --text-primary: #f6f1f7;
+  --text-secondary: #b7afbc;
+  --text-muted: #857d8c;
+  --accent: #a8455b;
+  --accent-hover: #bb5266;
+  --accent-foreground: #fff5f6;
+  --accent-secondary: #4f8768;
+  --success: #5cae82;
+  --success-soft: #24352c;
+  --danger: #e2637a;
+  --danger-soft: #3a232a;
+  --warning: #e0ae55;
+  --warning-soft: #362c1c;
+  --chart-1: #c15672;
+  --chart-2: #57a17b;
+  --chart-3: #6e8fc9;
+  --chart-4: #d8b15c;
+  --chart-5: #a78bc9;
+  --chart-6: #4fa6a6;
+}
+
+/* ---------------------------------------------------------------------------
+   Theme 2 — Midnight Brass
+   Cool slate night, icy text, warm brass as the single warm accent.
+--------------------------------------------------------------------------- */
+[data-theme="midnight-brass"] {
+  --bg: #171719;
+  --surface: #1e2227;
+  --surface-2: #374858;
+  --surface-hover: #2c333b;
+  --border: #313a42;
+  --border-strong: #435160;
+  --text-primary: #e9fcff;
+  --text-secondary: #8aa7b9;
+  --text-muted: #64798a;
+  --accent: #e7cb9c;
+  --accent-hover: #edd7ae;
+  --accent-foreground: #171719;
+  --accent-secondary: #745c4f;
+  --success: #7fa98a;
+  --success-soft: #1f2b25;
+  --danger: #c1666b;
+  --danger-soft: #33201f;
+  --warning: #d1a85c;
+  --warning-soft: #332a1a;
+  --chart-1: #e7cb9c;
+  --chart-2: #8aa7b9;
+  --chart-3: #7fa98a;
+  --chart-4: #c1666b;
+  --chart-5: #a78bc9;
+  --chart-6: #745c4f;
+}
+
+/* ---------------------------------------------------------------------------
+   Theme 3 — Espresso Caramel
+   Warm espresso-black, caramel primary accent, deep brown secondary.
+--------------------------------------------------------------------------- */
+[data-theme="espresso-caramel"] {
+  --bg: #19130d;
+  --surface: #241b12;
+  --surface-2: #332619;
+  --surface-hover: #3d2d1e;
+  --border: #4a3a28;
+  --border-strong: #5c4a34;
+  --text-primary: #f3e9dc;
+  --text-secondary: #b29a82;
+  --text-muted: #8c6f4e;
+  --accent: #c1986b;
+  --accent-hover: #cca97e;
+  --accent-foreground: #19130d;
+  --accent-secondary: #6e482a;
+  --success: #8fa36b;
+  --success-soft: #262b1c;
+  --danger: #b85c3e;
+  --danger-soft: #34211a;
+  --warning: #d1a34a;
+  --warning-soft: #332a17;
+  --chart-1: #c1986b;
+  --chart-2: #8fa36b;
+  --chart-3: #b85c3e;
+  --chart-4: #d1a34a;
+  --chart-5: #6e482a;
+  --chart-6: #5b8a80;
+}
+
+/* ---------------------------------------------------------------------------
+   Theme 4 — Onyx & Gold
+   True-black, polished gold accent, pale-gold secondary highlight.
+--------------------------------------------------------------------------- */
+[data-theme="onyx-gold"] {
+  --bg: #000000;
+  --surface: #131313;
+  --surface-2: #202020;
+  --surface-hover: #272727;
+  --border: #3e3e3e;
+  --border-strong: #525252;
+  --text-primary: #f5f2ea;
+  --text-secondary: #a8a8a8;
+  --text-muted: #6e6e6e;
+  --accent: #c3a655;
+  --accent-hover: #d1b76c;
+  --accent-foreground: #0a0a0a;
+  --accent-secondary: #e3d690;
+  --success: #4c8c6b;
+  --success-soft: #142420;
+  --danger: #c1443d;
+  --danger-soft: #301917;
+  --warning: #cc8b3c;
+  --warning-soft: #302416;
+  --chart-1: #c3a655;
+  --chart-2: #e3d690;
+  --chart-3: #8c8c8c;
+  --chart-4: #4c8c6b;
+  --chart-5: #b4453f;
+  --chart-6: #6e8fc9;
+}
+
+/* ---------------------------------------------------------------------------
+   Map semantic tokens into Tailwind's utility system.
+   `inline` keeps the reference live so switching [data-theme] at runtime
+   (no rebuild) instantly re-themes every utility class that uses it.
+--------------------------------------------------------------------------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-ring: var(--accent);
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+/* ============================================================================
+   BASE STYLES
+   ============================================================================ */
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--text-primary);
+}
+
+/* Tabular figures anywhere money or dates line up in columns */
+.tabular-nums,
+.font-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar — subtle, theme-aware */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Visible keyboard focus ring everywhere, invisible for mouse users */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Native <dialog> backdrop */
+dialog::backdrop {
+  background: color-mix(in srgb, black 55%, transparent);
+  backdrop-filter: blur(4px);
+}
+dialog {
+  color: var(--text-primary);
+}
+
+/* Respect reduced-motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   SIGNATURE ELEMENT — the "ledger card"
+   A soft-embossed elevated surface used for hero balance + summary cards:
+   a hairline inner highlight along the top edge + layered ambient shadow,
+   evoking a lacquered plaque rather than a flat rectangle.
+   ============================================================================ */
+.ledger-card {
+  position: relative;
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, white 6%, transparent) inset,
+    0 1px 2px hsl(var(--shadow-color) / 0.4),
+    0 12px 24px -12px hsl(var(--shadow-color) / 0.5);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+.ledger-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, white 8%, transparent) inset,
+    0 2px 4px hsl(var(--shadow-color) / 0.4),
+    0 20px 32px -16px hsl(var(--shadow-color) / 0.6);
+}
+
+.ledger-card--hero {
+  background: radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--accent) 16%, var(--surface-2)) 0%, var(--surface) 55%);
+}
+
+/* Glass surface for floating chrome (topbar, mobile nav, popovers) */
+.glass-panel {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s var(--ease-out) both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-hover) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
