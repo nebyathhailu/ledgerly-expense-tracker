@@ -161,19 +161,3 @@ That's it — every component already reads from the shared token set.
 - `src/contexts/pwa-context.tsx` — registers the service worker and exposes the native install prompt to the UI (Sidebar shows an "Install app" button when the browser allows it)
 
 This gives you "opens instead of erroring" offline support for pages you've already visited. It intentionally does **not** queue writes made while offline (adding an expense with no connection) — that needs IndexedDB + Background Sync, which is a reasonable next step but out of scope here. Supabase calls are same-origin-excluded from the service worker, so they're never accidentally cached.
-
-## Security notes
-
-- Every table has Row Level Security scoped to `auth.uid()` — this is the real enforcement boundary, not the app code.
-- The Supabase **secret** key (`SUPABASE_SECRET_KEY`) is only read in `src/lib/supabase/admin.ts`, which is server-only code, used exclusively by the account-deletion Server Action, and the target user id always comes from the caller's own verified session — never from client input.
-- Passwords are handled entirely by Supabase Auth; this app never sees or stores them.
-
-## Known limitations / next steps
-
-Being upfront about what a from-scratch build like this doesn't cover yet:
-
-- No offline write queue (see above).
-- No CSV *import* (JSON import only) — CSV export is provided for opening in Excel/Sheets.
-- No email-change flow (Settings shows email as read-only) — Supabase supports it, it's just not wired up.
-- No automated tests included.
-- Currency conversion isn't implemented — switching currency in Settings changes the display symbol/formatting only; it doesn't convert existing amounts.
