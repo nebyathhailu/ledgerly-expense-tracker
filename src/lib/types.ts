@@ -45,6 +45,12 @@ export type NewExpenseEntry = Omit<ExpenseEntry, "id" | "user_id" | "created_at"
 // Derived / computed types
 // ============================================================================
 
+export interface Totals {
+  totalIncome: number;
+  totalExpenses: number;
+  balance: number;
+}
+
 export interface MonthlyTotals {
   totalIncome: number;
   totalExpenses: number;

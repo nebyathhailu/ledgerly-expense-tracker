@@ -35,10 +35,25 @@ export function PWAProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
-        // Offline caching is a progressive enhancement — a failed
-        // registration (e.g. unsupported browser) should never break the app.
-      });
+      if (process.env.NODE_ENV === "production") {
+        navigator.serviceWorker.register("/sw.js").catch(() => {
+          // Offline caching is a progressive enhancement — a failed
+          // registration (e.g. unsupported browser) should never break the app.
+        });
+      } else {
+        // In development the service worker's cache-first asset strategy serves
+        // stale CSS/JS (dev asset URLs aren't content-hashed the way prod's are),
+        // which produces "phantom" layout bugs that survive hard refreshes.
+        // Tear down any worker a prior prod-like build left behind, and don't
+        // register a new one. Reload once after this to drop the old controller.
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((regs) => regs.forEach((r) => r.unregister()))
+          .catch(() => {});
+        if ("caches" in window) {
+          caches.keys().then((keys) => keys.forEach((k) => caches.delete(k))).catch(() => {});
+        }
+      }
     }
 
     const onBeforeInstall = (e: Event) => {

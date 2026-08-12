@@ -29,6 +29,7 @@ export const EXPENSE_CATEGORIES = [
   "Healthcare",
   "Education",
   "Bills",
+  "Debt Payment",
   "Miscellaneous",
 ] as const;
 
