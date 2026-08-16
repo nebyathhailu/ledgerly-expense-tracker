@@ -39,6 +39,11 @@ export const expenseSchema = z.object({
 export type ExpenseFormValues = z.input<typeof expenseSchema>;
 export type ExpenseInput = z.output<typeof expenseSchema>;
 
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().min(1, "Email is required").email("Enter a valid email"),
+});
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+
 export const passwordUpdateSchema = z
   .object({
     password: z.string().min(8, "Use at least 8 characters"),

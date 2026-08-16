@@ -23,6 +23,9 @@ export function LoginForm() {
           <Label htmlFor="password" className="mb-0">
             Password
           </Label>
+          <Link href="/forgot-password" className="text-xs font-medium text-accent hover:underline">
+            Forgot password?
+          </Link>
         </div>
         <Input id="password" name="password" type="password" autoComplete="current-password" required />
         <FieldError>{state.fieldErrors?.password}</FieldError>
